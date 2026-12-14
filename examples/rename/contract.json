@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "checks": [
+    {
+      "id": "canonical-url",
+      "repo": "widget",
+      "kind": "equals",
+      "file": "pyproject.toml",
+      "pointer": "/project/urls/Repository",
+      "expected": "https://example.org/new-team/widget"
+    }
+  ]
+}
