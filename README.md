@@ -1,4 +1,4 @@
-# repo-contract-check
+# Filepact
 
 **Check the repository expectations you choose, without running project code.**
 
@@ -23,7 +23,11 @@ or readiness score.
 **A passing check verifies a declaration or file's presence. It does not mean
 tests ran, CI works, a runtime is compatible, or evidence is current.**
 
-[Watch the 45-second terminal example](https://raw.githubusercontent.com/No3214/repo-contract-check/main/docs/walkthrough.mp4) · [Read the same example below](#keep-the-rule-fixed)
+[Watch the 45-second terminal example](https://raw.githubusercontent.com/creativedictatr/filepact/main/docs/walkthrough.mp4) · [Read the same example below](#keep-the-rule-fixed)
+
+The installed command is `filepact`. The original `repo-contract-check` command
+and `repo_contract_check` Python module remain available. The distribution name
+remains `repo-contract-check`; this rename does not change its contract format.
 
 ## Quickstart
 
@@ -31,8 +35,8 @@ Clone the repository, then install into your chosen Python 3.11+ environment.
 For macOS or Linux:
 
 ```sh
-git clone https://github.com/No3214/repo-contract-check.git
-cd repo-contract-check
+git clone https://github.com/creativedictatr/filepact.git
+cd filepact
 python3 -m venv .venv
 . .venv/bin/activate
 ```
@@ -40,13 +44,13 @@ python3 -m venv .venv
 On Windows PowerShell, clone and enter the same repository, then use
 `py -3 -m venv .venv` and `.\.venv\Scripts\Activate.ps1` if your execution policy permits.
 Alternatively, call `.\.venv\Scripts\python.exe -m pip` and
-`.\.venv\Scripts\repo-contract-check.exe` directly instead of activation.
+`.\.venv\Scripts\filepact.exe` directly instead of activation.
 
 With the environment selected:
 
 ```sh
 python -m pip install .
-repo-contract-check check examples/contracts.json --roots examples/roots.example.json
+filepact check examples/contracts.json --roots examples/roots.example.json
 ```
 
 The synthetic examples produce six passing checks. They are data fixtures, not
@@ -55,7 +59,7 @@ runnable applications. Their runtime expectations are examples, not recommendati
 For machine-readable output:
 
 ```sh
-repo-contract-check check examples/contracts.toml --roots examples/roots.example.json --format json
+filepact check examples/contracts.toml --roots examples/roots.example.json --format json
 ```
 
 Both contract formats express the same checks. The module entry point also works:
@@ -68,7 +72,7 @@ To see a real failure, run the following command. Its expected exit code is **1*
 because the declared verification entry is missing:
 
 ```sh
-repo-contract-check check examples/contracts.failing.json --roots examples/roots.example.json --format json
+filepact check examples/contracts.failing.json --roots examples/roots.example.json --format json
 ```
 
 ### Keep the rule fixed
@@ -129,7 +133,7 @@ Create a **private** `roots.local.json` next to it:
 Then run:
 
 ```sh
-repo-contract-check check contracts.json --roots roots.local.json --format json
+filepact check contracts.json --roots roots.local.json --format json
 ```
 
 Root paths resolve relative to the roots file, independently of your working
@@ -278,7 +282,7 @@ matrix passed. See [CONTRIBUTING.md](CONTRIBUTING.md).
 Python 3.11 veya üzeri gerekir. Bu klasörde `python -m pip install .` komutuyla kurun.
 
 ```sh
-repo-contract-check check examples/contracts.json --roots examples/roots.example.json --format json
+filepact check examples/contracts.json --roots examples/roots.example.json --format json
 ```
 
 Araç, her depo için açıkça tanımladığınız dosya ve JSON/TOML alanlarını kontrol

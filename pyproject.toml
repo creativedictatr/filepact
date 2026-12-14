@@ -25,7 +25,14 @@ classifiers = [
   "Topic :: Software Development :: Quality Assurance",
 ]
 
+[project.urls]
+Homepage = "https://github.com/creativedictatr/filepact"
+Repository = "https://github.com/creativedictatr/filepact"
+Issues = "https://github.com/creativedictatr/filepact/issues"
+Documentation = "https://github.com/creativedictatr/filepact#readme"
+
 [project.scripts]
+filepact = "repo_contract_check.cli:main"
 repo-contract-check = "repo_contract_check.cli:main"
 
 [tool.setuptools.packages.find]

@@ -82,3 +82,5 @@ jobs:
         run: |
           .wheel-smoke/bin/python -I -m repo_contract_check check examples/contracts.json --roots examples/roots.example.json --format json
           .wheel-smoke/bin/repo-contract-check --version
+          .wheel-smoke/bin/filepact --version
+          .wheel-smoke/bin/filepact check examples/contracts.json --roots examples/roots.example.json --format json
