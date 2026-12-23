@@ -91,6 +91,21 @@ three outcomes and exits successfully only if they match. It leaves the
 examples intact. The checker reads the declaration without running the script.
 Exit 2 means the checker could not complete a valid inspection.
 
+### Catch a stale package URL after a repository move
+
+A redirect can keep an old link working even when package metadata still
+points to the previous owner. Check the declared URL against the new one
+without making a network request. These two synthetic snapshots differ
+only in the owner recorded in pyproject.toml.
+
+```sh
+filepact check examples/rename/contract.json --roots examples/rename/before.json
+filepact check examples/rename/contract.json --roots examples/rename/after.json
+```
+
+The first command exits 1. The second exits 0 with the same rule. Neither
+result establishes whether the URL is reachable.
+
 ## Declare your own contracts
 
 Create a portable `contracts.json`:
